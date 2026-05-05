@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan Management – Weighty Fit Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin-plans.css" />
+  </head>
+  <body>
+    <div class="admin-wrapper">
+      <!-- ══════════════════════════════════════════
+         SIDEBAR  <aside>
+    ══════════════════════════════════════════ -->
+      <aside class="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+
+            <div class="logo">
+                <img src="/weighty fitness logo.png" alt="weighty fitness logo" />
+            </div>
+
+          <div class="brand-text">Weighty <em>Fit</em></div>
+          <!-- Mobile toggle -->
+          <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle menu">&#9776;</button>
+
+        </div>
+
+        <!-- Navigation  <nav> with <ul> -->
+        <nav class="sidebar-nav">
+          <p class="nav-section-label">Main</p>
+          <ul>
+            <li>
+              <a href="#Existing-Plans"
+                ><span class="nav-icon">&#9786;</span> Plans <span class="badge-count">3</span></a
+              >
+            </li>
+
+            <li>
+              <a href="#Expired"><span class="nav-icon">&#9660;</span> Expired </a>
+            </li>
+
+            <li>
+              <a href="#add-plan"><span class="nav-icon">&#9679;</span> New Plan </a>
+            </li>
+          </ul>
+
+          <p class="nav-section-label">Manage</p>
+          <ul>
+            <li>
+              <a href="/admin-dashboard/admin-dashboard-claud.html"
+                ><span class="nav-icon">&#9632;</span> Dashboard</a
+              >
+            </li>
+            <li>
+              <a href="admin-plans.html" class="active"
+                ><span class="nav-icon">&#9651;</span> Plan Management</a
+              >
+            </li>
+            <li>
+              <a href="admin-messages.html"
+                ><span class="nav-icon">&#9993;</span> Contact Messages</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Sidebar footer -->
+        <div class="sidebar-footer">
+          <a href="/homa/index.html">&#8592; Return to Main Site</a>
+        </div>
+        <div class="sidebar-footer">
+          <a href="/admin login page/admin-login.html">&#8592; Log Out </a>
+        </div>
+      </aside>
+
+      <!-- ══════════════════════════════════════════
+         CONTENT AREA
+    ══════════════════════════════════════════ -->
+      <div class="content-area">
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">&#9776;</button>
+                <div>
+                    <h1>Plan Management</h1>
+                    <p class="breadcrumb">Admin / <span>Plans</span></p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="date-badge" id="current-date"></span>
+                <div class="admin-avatar">
+                    <div class="avatar">A</div>
+                    <span class="admin-name">Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page content -->
+        <main class="page-content">
+          <!-- Section heading -->
+          <div class="section-header">
+            <p class="section-label">Membership</p>
+            <h2 class="section-title">Product / Plan Management</h2>
+          </div>
+
+          <!-- ── Stat cards — CSS Grid, 4 in a row ── -->
+          <div class="stats-grid">
+            <div class="stat-card members" id="nb-plans">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9651;</div>
+                <span class="stat-trend up">&#9650; 0</span>
+              </div>
+              <div class="stat-number">3</div>
+              <div class="stat-label">Total Plans</div>
+            </div>
+
+            <div class="stat-card subs">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9679;</div>
+                <span class="stat-trend up">&#9650; 5%</span>
+              </div>
+              <div class="stat-number">387</div>
+              <div class="stat-label">Active Subscribers</div>
+            </div>
+
+            <div class="stat-card classes">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9733;</div>
+                <span class="stat-trend up">&#9650; 12%</span>
+              </div>
+              <div class="stat-number">6,500</div>
+              <div class="stat-label">Most Popular Price (DZD)</div>
+            </div>
+
+            <div class="stat-card revenue" id="Expired">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9660;</div>
+                <span class="stat-trend down">&#9660; 3</span>
+              </div>
+              <div class="stat-number">12</div>
+              <div class="stat-label">Expired This Month</div>
+            </div>
+          </div>
+          <!-- /stats-grid -->
+
+          <!-- ── Plans Table card ── -->
+          <div class="card">
+            <div class="card-header" id="Existing-Plans">
+              <h3>Existing Plans</h3>
+              <a href="#add-plan" class="card-action">+ Add New Plan</a>
+            </div>
+            <div style="overflow-x: auto">
+              
+              <table class="admin-table" aria-label="Membership Plans Table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Plan Name</th>
+                    <th>Price (DZD)</th>
+                    <th>Duration</th>
+                    <th class="tocenter">Features</th>
+                    <th>Status</th>
+                    <th class="tocenter">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>001</td>
+                    <td>
+                      <div class="plan-name-cell">
+                        <span class="tier-dot dot-bronze"></span>
+                        <div>
+                          <strong class="member-name">Starter</strong>
+                          <small>Bronze</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="price-cell">2,500 <span>/ month</span></td>
+                    <td>1 Month</td>
+                    <td>
+                      <ul class="feature-list">
+                        <li>Full Gym Access (6AM–10PM)</li>
+                        <li>Cardio &amp; Weights Floor</li>
+                        <li>Locker Room Access</li>
+                        <li>1 Guest Pass / Month</li>
+                      </ul>
+                    </td>
+                    <td><span class="status-badge active">Active</span></td>
+                    <td>
+                      <button type="button" class="btn-edit">Edit</button>
+                      <button type="button" class="btn-delete">Delete</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>002</td>
+                    <td>
+                      <div class="plan-name-cell">
+                        <span class="tier-dot dot-silver"></span>
+                        <div>
+                          <strong class="member-name">Pro</strong>
+                          <small>Silver &#9733; Most Popular</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="price-cell">6,500 <span>/ quarter</span></td>
+                    <td>3 Months</td>
+                    <td>
+                      <ul class="feature-list">
+                        <li>Everything in Bronze</li>
+                        <li>All Group Classes Included</li>
+                        <li>2 PT Sessions / Month</li>
+                        <li>Pool &amp; Recovery Access</li>
+                      </ul>
+                    </td>
+                    <td><span class="status-badge active">Active</span></td>
+                    <td>
+                      <button type="button" class="btn-edit">Edit</button>
+                      <button type="button" class="btn-delete">Delete</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>003</td>
+                    <td>
+                      <div class="plan-name-cell">
+                        <span class="tier-dot dot-gold"></span>
+                        <div>
+                          <strong class="member-name">Elite</strong>
+                          <small>Gold</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="price-cell">22,000 <span>/ year</span></td>
+                    <td>12 Months</td>
+                    <td>
+                      <ul class="feature-list">
+                        <li>Everything in Silver</li>
+                        <li>Unlimited PT Sessions</li>
+                        <li>24/7 Gym Access</li>
+                        <li>Exclusive Members Lounge</li>
+                      </ul>
+                    </td>
+                    <td><span class="status-badge active">Active</span></td>
+                    <td>
+                      <button type="button" class="btn-edit">Edit</button>
+                      <button type="button" class="btn-delete">Delete</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!-- /plans table card -->
+
+          <!-- ── Add New Plan Form card ── -->
+          <div class="card" id="add-plan">
+            <div class="card-header">
+              <h3>Add New Plan</h3>
+            </div>
+            <form action="#" method="post" class="plan-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="plan-name">Plan Name <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="plan-name"
+                    name="plan_name"
+                    placeholder="e.g. Diamond Elite"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="plan-price">Price (DZD) <span class="required">*</span></label>
+                  <input
+                    type="number"
+                    id="plan-price"
+                    name="plan_price"
+                    placeholder="e.g. 5000"
+                    min="0"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="plan-duration">Duration <span class="required">*</span></label>
+                  <select id="plan-duration" name="plan_duration" required>
+                    <option value="" disabled selected>Select duration…</option>
+                    <option value="1_month">1 Month</option>
+                    <option value="3_months">3 Months (Quarter)</option>
+                    <option value="6_months">6 Months</option>
+                    <option value="12_months">12 Months (Annual)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="plan-tier">Tier / Badge</label>
+                  <select id="plan-tier" name="plan_tier">
+                    <option value="" disabled selected>Select tier…</option>
+                    <option value="bronze">Bronze</option>
+                    <option value="silver">Silver</option>
+                    <option value="gold">Gold</option>
+                    <option value="platinum">Platinum</option>
+                  </select>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label for="plan-description"
+                    >Description / Features <span class="required">*</span></label
+                  >
+                  <textarea
+                    id="plan-description"
+                    name="plan_description"
+                    rows="4"
+                    placeholder="List the key features of this plan, one per line…"
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-submit">+ Add Plan</button>
+                <button type="reset" class="btn-reset">Reset Form</button>
+              </div>
+            </form>
+          </div>
+          <!-- /add plan form card -->
+        </main>
+
+        <!-- Admin Footer -->
+        <footer class="admin-footer">
+          <p>&copy; 2025 <span>Weighty Fit</span> – Admin Panel</p>
+          <p>Designed for <span>DAW L2</span> – Constantine 2 University</p>
+        </footer>
+      </div>
+      <!-- /content-area -->
+    </div>
+    <!-- /admin-wrapper -->
+
+    <script>
+      // Set current date in topbar
+      const dateEl = document.getElementById("current-date");
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString("en-GB", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      // Mobile sidebar toggle
+      const toggle = document.getElementById("mobile-toggle");
+      const hamburger = document.getElementById("hamburger");
+      function toggleSidebar() {
+        document.body.classList.toggle("sidebar-open");
+      }
+      if (toggle) toggle.addEventListener("click", toggleSidebar);
+      if (hamburger) hamburger.addEventListener("click", toggleSidebar);
+    </script>
+  </body>
+</html>

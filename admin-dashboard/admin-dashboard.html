@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard – Weighty Fit</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin-dashboard.css" />
+  </head>
+  <body>
+    <div class="admin-wrapper">
+
+      <!-- ══════════════════════════════════════════
+           SIDEBAR
+      ══════════════════════════════════════════ -->
+      <aside class="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="logo">
+            <img src="/weighty fitness logo.png" alt="weighty fitness logo" />
+          </div>
+          <div class="brand-text">Weighty <em>Fit</em></div>
+          <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle menu">
+            &#9776;
+          </button>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <p class="nav-section-label">Main</p>
+          <ul>
+            <li>
+              <a href="#members"><span class="nav-icon">&#9786;</span> Members</a>
+            </li>
+            <li>
+              <a href="#class-manager"><span class="nav-icon">&#9670;</span> Classes</a>
+            </li>
+            <li>
+              <a href="#member-management"><span class="nav-icon">&#9679;</span> Subscription</a>
+            </li>
+            <li>
+              <a href="trainers.html"><span class="nav-icon">&#9733;</span> Trainers</a>
+            </li>
+            <li>
+              <a href="admin-orders.html"><span class="nav-icon">&#9660;</span> Orders</a>
+            </li>
+          </ul>
+
+          <p class="nav-section-label">Manage</p>
+          <ul>
+            <li>
+              <a href="/admin-dashboard/admin-dashboard-claud.html" class="active">
+                <span class="nav-icon">&#9632;</span> Dashboard
+              </a>
+            </li>
+            <li>
+              <a href="/admin plans/admin-plans.html">
+                <span class="nav-icon">&#9651;</span> Plan Management
+              </a>
+            </li>
+            <li>
+              <a href="admin-messages.html">
+                <span class="nav-icon">&#9993;</span> Contact Messages
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Sidebar footer -->
+        <div class="sidebar-footer">
+          <a href="/homa/index.html">&#8592; Return to Main Site</a>
+        </div>
+        <div class="sidebar-footer">
+          <a href="/admin login page/admin-login.html">&#8592; Log Out</a>
+        </div>
+
+      </aside>
+      <!-- /sidebar -->
+
+
+      <!-- ══════════════════════════════════════════
+           CONTENT AREA
+      ══════════════════════════════════════════ -->
+      <div class="content-area">
+
+        <!-- Top bar -->
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="hamburger" id="hamburger">&#9776;</button>
+            <div>
+              <h1>Dashboard</h1>
+              <p class="breadcrumb">Admin / <span>Overview</span></p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <span class="date-badge" id="current-date"></span>
+            <div class="admin-avatar">
+              <div class="avatar">A</div>
+              <span class="admin-name">Admin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page content -->
+        <main class="page-content">
+
+          <!-- Section heading -->
+          <div class="section-header">
+            <p class="section-label">Overview</p>
+            <h2 class="section-title">Dashboard Summary</h2>
+          </div>
+
+          <div class="stats-grid">
+
+            <!-- Total Members -->
+            <div class="stat-card members" id="members">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9786;</div>
+                <span class="stat-trend up">&#9650; 8%</span>
+              </div>
+              <div class="stat-number" id="memberNb">0</div>
+              <div class="stat-label">Total Members</div>
+            </div>
+
+            <!-- Active Subscriptions -->
+            <div class="stat-card subs">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9679;</div>
+                <span class="stat-trend up">&#9650; 5%</span>
+              </div>
+              <div class="stat-number" id="active-subs">0</div>
+              <div class="stat-label">Active Subscriptions</div>
+            </div>
+
+            <!-- Classes Per Week -->
+            <div class="stat-card classes">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9670;</div>
+                <span class="stat-trend down">&#9660; 1</span>
+              </div>
+              <div class="stat-number" id="classes-count">0</div>
+              <div class="stat-label">Classes This Week</div>
+            </div>
+
+            <!-- Revenue This Month -->
+            <div class="stat-card revenue">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9733;</div>
+                <span class="stat-trend up">&#9650; 12%</span>
+              </div>
+              <div class="stat-number">1.2M</div>
+              <div class="stat-label">Revenue This Month (DZD)</div>
+            </div>
+            <div class="stat-card popular">
+              <div class="stat-card-top">
+                <div class="stat-icon">&#9670;</div>
+                <span class="stat-trend up">&#9650; Live</span>
+              </div>
+              <div class="stat-number" id="popular-plan">–</div>
+              <div class="stat-label">Most Popular Plan</div>
+            </div>
+          </div>
+
+          <!-- /stats-grid -->
+
+
+          <!-- ══════════════════════════════════════════
+               LOWER GRID — Member table + Side panel
+          ══════════════════════════════════════════ -->
+          <div class="lower-grid">
+
+            <!-- ── Member Management ── -->
+            <div class="card" id="member-management">
+              <div class="card-header">
+                <h3>Member Management</h3>
+              </div>
+
+              <!-- Search + Filter -->
+              <div class="member-controls">
+                <input type="text" id="search-member" placeholder="Search by name or email..." />
+                
+                <select id="filter-plan">
+                  <option value="all">All Plans</option>
+                  <option value="Bronze">Bronze</option>
+                  <option value="Silver">Silver</option>
+                  <option value="Gold">Gold</option>
+                </select>
+                <p class="member-count">Showing: <span id="total-members">0</span></p>
+              </div>
+
+              <!-- Add Member Form -->
+              <form id="member-form" class="member-form">
+                <input type="text"  id="member-name"  placeholder="Full Name"     required />
+                <input type="email" id="member-email" placeholder="Email"          required />
+                <input type="text"  id="member-phone" placeholder="Phone Number"   required />
+                <select id="member-plan" required>
+                  <option value="">Select Plan</option>
+                  <option value="Bronze">Bronze</option>
+                  <option value="Silver">Silver</option>
+                  <option value="Gold">Gold</option>
+                </select>
+                <input type="date" id="member-date" required />
+                <button type="submit" id="save-member">Add Member</button>
+              </form>
+
+              <!-- Members Table -->
+              <div style="overflow-x: auto">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Plan</th>
+                      <th>Join Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="members-table-body">
+                    <!-- JS inserts rows here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- /member management -->
+
+
+            <!-- ── Side panel ── -->
+            <div style="display: flex; flex-direction: column; gap: var(--sp-3)">
+
+              <!-- Class Schedule Manager -->
+              <div class="card" id="class-manager">
+                <div class="card-header">
+                  <h3>Class Schedule Manager</h3>
+                </div>
+
+                <!-- Add Class Form -->
+                <form id="class-form" class="member-form">
+                  <input type="text" id="class-name" placeholder="Class Name" required />
+                  <select id="trainer-name" required>
+                    <option value="">Select Trainer</option>
+                    <option>Karim Bensalem</option>
+                    <option>Riad Jouan</option>
+                    <option>Sonia Hadj</option>
+                    <option>Nadia Bouali</option>
+                    <option>Amine Zerrouki</option>
+                    <option>Yacine Mokhtar</option>
+                  </select>
+                  <select id="class-day" required>
+                    <option value="">Select Day</option>
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                  </select>
+                  <input type="time"   id="class-time"     required />
+                  <input type="text"   id="class-duration" placeholder="Duration (ex: 60 min)" required />
+                  <select id="class-level" required>
+                    <option value="">Difficulty Level</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                  </select>
+                  <input type="number" id="class-capacity" placeholder="Capacity" required />
+                  <button type="submit" id="save-class">Add Class</button>
+                </form>
+
+                <!-- Classes Table -->
+                <div style="overflow-x: auto">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Trainer</th>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Duration</th>
+                        <th>Difficulty</th>
+                        <th>Capacity</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="classes-table-body">
+                      <!-- JS inserts rows here -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- /class schedule manager -->
+
+
+              <!-- Plan Distribution (progress bars) -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>Plan Distribution</h3>
+                </div>
+                <div class="progress-list">
+                  <div class="progress-item">
+                    <div class="progress-meta">
+                      <span class="prog-label">Bronze – Starter</span>
+                      <span class="prog-pct">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill" style="width: 0%; background: #e65100"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-meta">
+                      <span class="prog-label">Silver – Pro</span>
+                      <span class="prog-pct">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill" style="width: 0%; background: #1565c0"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-meta">
+                      <span class="prog-label">Gold – Elite</span>
+                      <span class="prog-pct">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill" style="width: 0%; background: #6a1b9a"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Admin Footer -->
+        <footer class="admin-footer">
+          <p>&copy; 2025 <span>Weighty Fit</span> – Admin Panel</p>
+        </footer>
+      </div>
+    </div>
+    <script src="admin-dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="Membership Page.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap"rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <title>Membership plans</title>
+  </head>
+  <body>
+    <!-- navigatore -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">
+          <img src="/weighty fitness logo.png" alt="logo" />
+          <span> Weighty <em class="fit">Fit</em> </span>
+        </a>
+
+        <ul class="nav-links">
+           <li><a href="/homa/index.html">Home</a></li>
+          <li><a href="/classes page/classes.html" >Classes</a></li>
+          <li><a href="/membership page/Membership Page.html" class="nav-line" >Membership</a></li>
+          <li><a href="/trainer page/trainers.html">Trainers</a></li>
+          <li><a href="/contact/contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle menu"> &#9776; </button>
+
+      </nav>
+    </header>
+
+     <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h4>Join Us <span> Today </span></h4>
+        <div class="line"></div>
+        <h1>Choose Your <span> Plan </span></h1>
+        <p>
+          Flexible membership options designed for every goal and every budget. Start your journey with Weighty Fit today
+        </p>
+      </div>
+    </section>
+
+
+    <section class="plans">
+<div class="section-inner-plans">
+    <p class="section-label">Membership Plans</p>
+    <h2 class="section-title" >Pick Your <span>Level</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      All plans include full gym access. Upgrade anytime — no hidden fees, no contracts
+    </p>
+    
+     <div class="plans-grid">
+            <!-- Bronze -->
+            <article class="plan-card">
+              <p class="plan-tier"> Bronze</p>
+              <h3 class="plan-name">Starter</h3>
+              <div class="plan-price">2,500<sup>DZ</sup></div>
+              <p class="plan-duration">per month</p>
+              <ul class="plan-features">
+                <li>Full Gym Access (6AM – 10PM)</li>
+                <li>Cardio & Weight Floor</li>
+                <li>Locker Room Access</li>
+                <li>1 Guest Pass / Month</li>
+                <li>Mobile App &amp; Progress Tracking</li>
+              </ul>
+              <a href="membership.html" class="plan-btn">Choose Plan</a>
+            </article>
+
+            <!-- Silver – FEATURED -->
+            <article class="plan-card-silver">
+              <span class="plan-featured-badge"> <span>&#9733;</span> Recommended</span>
+              <p class="plan-tier-silver"> Silver</p>
+              <h3 class="plan-name-silver">Pro</h3>
+              <div class="plan-price-silver">6,500<sup>DZ</sup></div>
+              <p class="plan-duration-silver">per quarter (3 months)</p>
+              <ul class="plan-features-silver">
+                <li>Everything in Bronze</li>
+                <li>All Group Classes Included</li>
+                <li>2 PT Sessions / Month</li>
+                <li>Nutrition Plan Consultation</li>
+                <li>Pool & Recovery Lounge Access</li>
+                <li>Priority Class Booking</li>
+              </ul>
+              <a href="membership.html" class="plan-btn-silver">Choose Plan</a>
+            </article>
+
+            <!-- Gold -->
+            <article class="plan-card">
+              <p class="plan-tier">Gold</p>
+              <h3 class="plan-name">Elite</h3>
+              <div class="plan-price">22,000<sup>DZ</sup></div>
+              <p class="plan-duration">per year</p>
+              <ul class="plan-features">
+                <li>Everything in Silver</li>
+                <li>Unlimited PT Sessions</li>
+                <li>24/7 Gym Access</li>
+                <li>Monthly Body Composition Analysis</li>
+                <li>Exclusive Members Lounge</li>
+                <li>Free Guest Passes (Unlimited)</li>
+                <li>Annual Free Kit Bundle</li>
+              </ul>
+              <a href="membership.html" class="plan-btn">Choose Plan</a>
+            </article>
+        </div>
+     </div>
+    </div>
+</section>
+
+<div id="mini-cart" class="mini-cart">
+    <div class="cart-info">
+        <h3>Selected Plan</h3>
+        <p id="cart-plan-name">No plan selected</p>
+        <p id="cart-plan-price"></p>
+    </div>
+
+    <div class="cart-actions">
+        <button id="proceed-register" type="button">
+            Proceed to Register
+        </button>
+
+        <button id="clear-cart" type="button">
+            Clear
+        </button>
+    </div>
+
+</div>
+<form id="myform">
+<section class="registration">
+    <p class="section-label">Register Now</p>
+    <h2 class="section-title">start your <span>journey</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Fill in the form below to create your Weighty Fit membership account</p>
+</section>
+
+<div class="form">
+    <section class="Information">
+
+    <fieldset class="Personal-information" >
+        <legend>Personal Information</legend>
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Ahmed Bensalem" required>
+        <p id="name_eroor" class="message"></p>
+
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email"  placeholder="e.g. info@gmail.com"required>
+        <p id="EmailError"class="message"></p>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone"  placeholder="e.g. 0551234567" required>
+        <p id="PhoneError" class="message"></p>
+
+        <label for="age ">Date of Birth</label>
+        <input type="date" id="date" name="date">
+        <p id="age_error" class="message"></p>
+    </fieldset>
+    </section>
+
+    <section class="Information">
+        <fieldset class="membership">
+            <legend>Membership Plan</legend>
+      
+        <label>
+              <input type="radio" name="plan" value="Starter">
+            <span class="text-payment">
+                <strong>Bronzer</strong>
+                <span>DZ 2,500 / month</span>
+            </span>  
+        </label>
+
+        <label>
+            <input type="radio" name="plan" value="Pro">
+            <span class="text-payment">
+                <strong>Silver</strong> 
+                <span>DZ 6,500 / quarter (3 months)</span>
+            </span> 
+        </label>
+
+        <label>
+            <input type="radio" name="plan" value="Elite">
+            <span class="text-payment">
+                <strong>Gold</strong> 
+                <span>DZ 22,000 / year</span>
+            </span> 
+        </label>
+        <p id="error"></p>
+        </fieldset>
+
+
+        <fieldset class="payment-methode">
+            <legend>Payment methode</legend>
+            <p>We accept the following secure payment options at our front desk or online:  </p>
+            <div class="methods">
+                <div class="pay">
+                    <img src="/members images/dollar.png" alt="">
+                    <h4>Cash</h4>
+                </div>
+                <div class="pay">
+                    <img src="/members images/logo.png" alt="">
+                    <h4>Master card</h4>
+                </div>
+                <div class="pay">
+                    <img src="/members images/paypal.png" alt="">
+                    <h4>PayPal</h4>
+                </div>
+            </div>
+        </fieldset>
+
+    </section>
+</div>
+
+<div class="btn-container">
+  <div class="terms-container">
+    <input type="checkbox" id="terms" name="terms">
+    <label for="terms">
+      I agree to the <a href="#">Terms & Conditions</a>
+    </label>
+  </div>
+  <button class="cre-btn" id="submit" type="submit" >CREATE A MEMBERSHIP ACCOUNT</button>
+</div>
+
+</form>
+
+    <footer>
+        <div class="footer-brand">
+              <div class="brand-logo">
+                <img src="/weighty fitness logo.png" alt="Weighty Fit" />
+                <span>Weighty <em>Fit</em></span>
+              </div>
+        </div>
+
+      <div class="footer-flexbox"> 
+          <div class="footer-column">
+            <h3>Conatact us</h3>
+            <strong>Address:</strong>
+            <br/>
+            <p>
+              12 Rue Larbi Ben M'hidi,
+              <br/>
+              Constantine, Algeria 
+            </p>
+          
+            <strong>Gmail</strong>
+            <br/>
+            <a href="https//gmailinfo@weightyfitgym.dz"><p>info@weightyfitgym.dz</p></a>
+
+            <strong>Phone</strong>
+            <br/>
+            <p>+213798300922</p>
+
+          </div>
+
+          <div class="footer-column">
+            <h3>Opening Hours</h3>
+             <table class="hours-table">
+              <tbody>
+                <tr>
+                  <td>Monday</td>
+                  <td>6:00 – 22:00</td>
+                </tr>
+                <tr>
+                  <td>Teusday</td>
+                  <td>6:00 – 22:00</td>
+                </tr>
+                <tr>
+                  <td>Wednsday</td>
+                  <td>6:00 – 22:00</td>
+                </tr>
+                <tr>
+                  <td>Thersday</td>
+                  <td>6:00 – 22:00</td>
+                </tr>
+                <tr>
+                  <td>Saturday</td>
+                  <td>7:00 – 21:00</td>
+                </tr>
+                <tr>
+                  <td>Sunday</td>
+                  <td>8:00 – 18:00</td>
+                </tr>
+              </tbody>
+             </table>
+          </div>
+
+
+          <div class="footer-column">
+            <h3>Social Meadia</h3>
+
+            <div class="flex-icon">
+              <a href="#" class="facebook-icon" ><i class="fa-brands fa-facebook" ></i></a>
+              <h4>Facebook</h4>
+            </div>
+
+            <div class="flex-icon">
+              <a href="#" class="facebook-icon" ><i class="fa-brands fa-instagram"></i></a>
+              <h4>Instagram </h4>
+            </div>
+
+            <div class="flex-icon">
+              <a href="#" class="facebook-icon" ><i class="fa-brands fa-tiktok"></i></a>
+              <h4>TikTok</h4>
+            </div>
+
+            <div class="flex-icon">
+              <a href="#" class="facebook-icon" ><i class="fa-brands fa-youtube"></i></a>
+              <h4>Youtube </h4>
+            </div>
+          </div>
+    </div>
+          
+
+</footer>
+<script src="Memebership.js"></script>

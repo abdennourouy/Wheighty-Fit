@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="classes.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="classes.js"></script>
+
+    <title>Classes</title>
+  </head>
+  <body>
+    <!-- navigatore -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">
+          <img src="/weighty fitness logo.png" alt="logo" />
+          <span> Weighty <em class="fit">Fit</em> </span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="/homa/index.html">Home</a></li>
+          <li><a href="/classes page/classes.html" class="nav-line">Classes</a></li>
+          <li><a href="/membership page/Membership Page.html">Membership</a></li>
+          <li><a href="/trainer page/trainers.html">Trainers</a></li>
+          <li><a href="/contact/contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle menu"> &#9776; </button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h4>Our<span> Programme</span></h4>
+        <div class="line"></div>
+        <h1>Gym <span> Classes </span></h1>
+        <p>
+          Professional training, world-class facilities, and a community that pushes you beyond your
+          limits — Start your fitness journey today
+        </p>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <div>
+        <h2 class="section-title">All <span>Classes</span></h2>
+        <div class="line"></div>
+        <p class="section-dif">
+          Explore our variety of fitness classes designed for all levels. From strength training to
+          relaxation sessions, find the perfect workout to stay active and healthy
+        </p>
+      </div>
+      <!-- Add this section ABOVE the table-wrapper div inside .table-section -->
+
+      <section class="filter-note">
+        <div class="filter-header">
+          <h3>Filter <span>Classes</span></h3>
+          <i class="fa-solid fa-filter"></i>
+        </div>
+
+        <p>filter your classes by day, trainer, and difficulty level</p>
+
+        <div class="filter-placeholder">
+          <div class="filter-box">
+            
+            <label>Day</label>
+            <select id="dayFilter" name="dayFilter">
+              <option value="">Select Day</option>
+            </select>
+          </div>
+
+          <div class="filter-box">
+            <label>Trainer</label>
+            <select id="trainerFilter" name="trainerFilter">
+              <option>Select Trainer</option>
+            </select>
+          </div>
+
+          <div class="filter-box">
+            <label>Difficulty</label>
+            <select id="difficultyFilter" name="difficultyFilter">
+              <option>Select Level</option>
+            </select>
+          </div>
+
+          <button id="applyFilterBtn" class="filter-btn">Filter</button>
+        </div>
+      </section>
+
+      <div class="table-wrapper">
+        <table class="classes-table">
+          <caption>
+            Weekly Gym Class Schedule – Weighty Fit
+          </caption>
+
+          <thead>
+  <tr>
+    <th>Class Name</th>
+    <th>Trainer</th>
+    <th>Day</th>
+    <th>Time</th>
+    <th>Duration</th>
+    <th>Difficulty Level</th>
+    <th>Details</th>
+  </tr>
+</thead>
+
+<tbody>
+
+  <tr>
+    <td class="class-name">HIIT</td>
+    <td>Karim Bensalem</td>
+    <td>Monday</td>
+    <td>06:00 PM</td>
+    <td>45 min</td>
+    <td><span class="badge badge-advanced">Advanced</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Olympic Lifting</td>
+    <td>Karim Bensalem</td>
+    <td>Wednesday</td>
+    <td>07:00 PM</td>
+    <td>60 min</td>
+    <td><span class="badge badge-advanced">Advanced</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Strength Training</td>
+    <td>Karim Bensalem</td>
+    <td>Friday</td>
+    <td>05:00 PM</td>
+    <td>60 min</td>
+    <td><span class="badge badge-intermediate">Intermediate</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Cardio Blast</td>
+    <td>Riad Jouan</td>
+    <td>Tuesday</td>
+    <td>06:00 PM</td>
+    <td>50 min</td>
+    <td><span class="badge badge-intermediate">Intermediate</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Endurance Training</td>
+    <td>Riad Jouan</td>
+    <td>Thursday</td>
+    <td>07:00 PM</td>
+    <td>60 min</td>
+    <td><span class="badge badge-advanced">Advanced</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Fat Burn</td>
+    <td>Riad Jouan</td>
+    <td>Saturday</td>
+    <td>10:00 AM</td>
+    <td>45 min</td>
+    <td><span class="badge badge-beginner">Beginner</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Yoga</td>
+    <td>Sonia Hadj</td>
+    <td>Monday</td>
+    <td>09:00 AM</td>
+    <td>60 min</td>
+    <td><span class="badge badge-beginner">Beginner</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Pilates</td>
+    <td>Sonia Hadj</td>
+    <td>Wednesday</td>
+    <td>10:00 AM</td>
+    <td>50 min</td>
+    <td><span class="badge badge-intermediate">Intermediate</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Stretch & Relax</td>
+    <td>Sonia Hadj</td>
+    <td>Friday</td>
+    <td>08:00 AM</td>
+    <td>45 min</td>
+    <td><span class="badge badge-beginner">Beginner</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Zumba</td>
+    <td>Nadia Bouali</td>
+    <td>Tuesday</td>
+    <td>05:00 PM</td>
+    <td>50 min</td>
+    <td><span class="badge badge-intermediate">Intermediate</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Aqua Aerobics</td>
+    <td>Nadia Bouali</td>
+    <td>Thursday</td>
+    <td>04:00 PM</td>
+    <td>60 min</td>
+    <td><span class="badge badge-beginner">Beginner</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Dance Fitness</td>
+    <td>Nadia Bouali</td>
+    <td>Saturday</td>
+    <td>11:00 AM</td>
+    <td>45 min</td>
+    <td><span class="badge badge-beginner">Beginner</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">CrossFit</td>
+    <td>Amine Zerrouki</td>
+    <td>Monday</td>
+    <td>07:00 PM</td>
+    <td>60 min</td>
+    <td><span class="badge badge-advanced">Advanced</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Conditioning</td>
+    <td>Amine Zerrouki</td>
+    <td>Wednesday</td>
+    <td>06:00 PM</td>
+    <td>50 min</td>
+    <td><span class="badge badge-intermediate">Intermediate</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">WOD Session</td>
+    <td>Amine Zerrouki</td>
+    <td>Friday</td>
+    <td>08:00 PM</td>
+    <td>45 min</td>
+    <td><span class="badge badge-advanced">Advanced</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Kickboxing</td>
+    <td>Yacine Mokhtar</td>
+    <td>Tuesday</td>
+    <td>08:00 PM</td>
+    <td>60 min</td>
+    <td><span class="badge badge-advanced">Advanced</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Combat Fitness</td>
+    <td>Yacine Mokhtar</td>
+    <td>Thursday</td>
+    <td>08:00 PM</td>
+    <td>55 min</td>
+    <td><span class="badge badge-intermediate">Intermediate</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+  <tr>
+    <td class="class-name">Sparring Basics</td>
+    <td>Yacine Mokhtar</td>
+    <td>Sunday</td>
+    <td>11:00 AM</td>
+    <td>50 min</td>
+    <td><span class="badge badge-beginner">Beginner</span></td>
+    <td><a href="class-detail.html" class="detail-link">View &rarr;</a></td>
+  </tr>
+
+</tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="/weighty fitness logo.png" alt="Weighty Fit" />
+          <span>Weighty <em>Fit</em></span>
+        </div>
+      </div>
+
+      <div class="footer-flexbox">
+        <div class="footer-column">
+          <h3>Conatact us</h3>
+          <strong>Address:</strong>
+          <br />
+          <p>
+            12 Rue Larbi Ben M'hidi,
+            <br />
+            Constantine, Algeria
+          </p>
+
+          <strong>Gmail</strong>
+          <br />
+          <a href="https//gmailinfo@weightyfitgym.dz"><p>info@weightyfitgym.dz</p></a>
+
+          <strong>Phone</strong>
+          <br />
+          <p>+213798300922</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Opening Hours</h3>
+          <table class="hours-table">
+            <tbody>
+              <tr>
+                <td>Monday</td>
+                <td>6:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Teusday</td>
+                <td>6:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Wednsday</td>
+                <td>6:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Thersday</td>
+                <td>6:00 – 22:00</td>
+              </tr>
+              <tr>
+                <td>Saturday</td>
+                <td>7:00 – 21:00</td>
+              </tr>
+              <tr>
+                <td>Sunday</td>
+                <td>8:00 – 18:00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-column">
+          <h3>Social Meadia</h3>
+
+          <div class="flex-icon">
+            <a href="#" class="facebook-icon"><i class="fa-brands fa-facebook"></i></a>
+            <h4>Facebook</h4>
+          </div>
+
+          <div class="flex-icon">
+            <a href="#" class="facebook-icon"><i class="fa-brands fa-instagram"></i></a>
+            <h4>Instagram</h4>
+          </div>
+
+          <div class="flex-icon">
+            <a href="#" class="facebook-icon"><i class="fa-brands fa-tiktok"></i></a>
+            <h4>TikTok</h4>
+          </div>
+
+          <div class="flex-icon">
+            <a href="#" class="facebook-icon"><i class="fa-brands fa-youtube"></i></a>
+            <h4>Youtube</h4>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

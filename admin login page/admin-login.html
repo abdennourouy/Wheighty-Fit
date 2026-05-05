@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login – Weighty Fit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+ 
+
+    <!-- ═══ TOP BAR ═══ -->
+    <div class="top-bar">
+        <div class="logo">
+            <img src="/weighty fitness logo.png" alt="logo" />
+            <h1> Weighty <em class="fit">Fit</em> </h1>
+        </div>
+        <a href="index.html" class="back-link">Return to Main Site</a>
+    </div>
+
+    <!-- ═══ CENTER STAGE ═══ -->
+    <div class="center-stage">
+      <div class="login-card">
+
+        <!-- Card Header -->
+    <div class="card-header">
+          <span class="admin-badge">Admin Portal</span>
+          <h1>Admin <span>Login</span></h1>
+          <p>Restricted access. Authorised personnel only.</p>
+    </div>
+
+        <div class="card-divider">
+
+        <!-- Error Message Placeholder -->
+        <div class="error-msg" id="error-msg" role="alert">
+          Invalid username or password. Please try again.
+        </div>
+
+        <!-- Login Form -->
+        <form class="login-form" method="post" action="admin-dashboard.html">
+
+          <!-- Username -->
+          <div class="form-group">
+            <label for="admin-username">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">&#9786;</span>
+              <input
+                type="text"
+                id="admin-username"
+                name="username"
+                placeholder="Enter your admin username"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="admin-password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">&#128274;</span>
+              <input
+                type="password"
+                id="admin-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-login">
+            Access Dashboard &rarr;
+          </button>
+
+        </form>
+
+        <!-- Footer Note -->
+        <p class="card-footer-note">
+          Not an admin? <a href="index.html">Return to the main site</a><br>
+          Forgot password? Contact your system administrator.
+        </p>
+
+      </div>
+    </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
